@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Ôn Luyện Hình Học Liên Cấp - 2026</title>
+    <style>
+        :root { --p: #2563eb; --s: #64748b; --bg: #f8fafc; --accent: #f59e0b; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #1e293b; line-height: 1.6; padding: 20px; }
+        .container { max-width: 1100px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        
+        /* Menu Tabs */
+        .tabs { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 25px; position: sticky; top: 0; background: white; z-index: 100; }
+        .tab-btn { padding: 15px 25px; border: none; background: none; cursor: pointer; font-weight: 700; color: var(--s); transition: 0.3s; font-size: 16px; }
+        .tab-btn.active { color: var(--p); border-bottom: 4px solid var(--p); }
+        
+        .content { display: none; } 
+        .content.active { display: block; }
+        
+        /* Table Styles */
+        h2 { color: var(--p); border-left: 5px solid var(--p); padding-left: 15px; margin-top: 40px; }
+        .grade-section { margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        th, td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        th { background: #f1f5f9; color: var(--p); }
+        .highlight-row { transition: background 0.5s; }
+
+        /* Quiz Styles */
+        .quiz-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 25px; border-left: 5px solid var(--accent); }
+        textarea { width: 100%; height: 100px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 10px 0; font-family: sans-serif; box-sizing: border-box; }
+        .ans-box { display: none; background: #f0fdf4; border: 1px solid #22c55e; padding: 15px; margin-top: 15px; border-radius: 8px; }
+        .theory-link-btn { background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-size: 12px; text-decoration: none; font-weight: bold; cursor: pointer; border: none; margin-right: 5px; }
+        
+        button { padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+        .btn-check { background: var(--p); color: white; }
+        .btn-refresh { background: #1e293b; color: white; display: block; margin: 30px auto; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 style="text-align: center; color: var(--p);">Hệ Thống Hình Học Tổng Hợp 6-9</h1>
+    
+    <div class="tabs">
+        <button id="tab-link-theory" class="tab-btn active" onclick="switchTab('theory')">📚 LÝ THUYẾT LIÊN CẤP</button>
+        <button id="tab-link-practice" class="tab-btn" onclick="switchTab('practice')">✍️ LUYỆN TẬP TỔNG HỢP</button>
+    </div>
+
+    <div id="theory" class="content active">
+        
+        <div class="grade-section">
+            <h2>HÌNH HỌC LỚP 9 (Trọng tâm)</h2>
+            <table>
+                <tr><th width="30%">Dạng Bài</th><th>Kiến thức chính</th><th width="20%">Mã tra cứu</th></tr>
+                <tr id="L9-1" class="highlight-row"><td>Góc nội tiếp chắn nửa đường tròn</td><td>Góc có đỉnh nằm trên đường tròn và cạnh chứa dây cung. Chắn nửa đường tròn = 90°.</td><td>#L9_GOC</td></tr>
+                <tr id="L9-2" class="highlight-row"><td>Tứ giác nội tiếp</td><td>Tổng 2 góc đối diện = 180°. Hai đỉnh kề nhìn 1 cạnh dưới góc bằng nhau.</td><td>#L9_TUGIAC</td></tr>
+            </table>
+        </div>
+
+        <div class="grade-section">
+            <h2>HÌNH HỌC LỚP 8 (Định lý & Đa giác)</h2>
+            <table>
+                <tr id="L8-1" class="highlight-row"><td>Định lý Thales</td><td>Nếu một đường thẳng song song với một cạnh tam giác thì tạo ra các đoạn thẳng tỉ lệ.</td><td>#L8_THALES</td></tr>
+                <tr id="L8-2" class="highlight-row"><td>Tam giác đồng dạng</td><td>Các cạnh tương ứng tỉ lệ và các góc tương ứng bằng nhau (c-g-c, g-g, c-c-c).</td><td>#L8_DONGDANG</td></tr>
+                <tr id="L8-3" class="highlight-row"><td>Hình bình hành / Hình chữ nhật</td><td>Tính chất các cạnh đối, góc đối và hai đường chéo.</td><td>#L8_DAGIAC</td></tr>
+            </table>
+        </div>
+
+        <div class="grade-section">
+            <h2>HÌNH HỌC LỚP 7 (Tam giác & Quan hệ)</h2>
+            <table>
+                <tr id="L7-1" class="highlight-row"><td>Tam giác bằng nhau</td><td>Trường hợp c-c-c, c-g-c, g-c-g. Tam giác vuông: cạnh huyền-góc nhọn.</td><td>#L7_TAMGIAC</td></tr>
+                <tr id="L7-2" class="highlight-row"><td>Đường trung trực & Phân giác</td><td>Điểm nằm trên trung trực cách đều 2 đầu mút. Điểm trên phân giác cách đều 2 cạnh.</td><td>#L7_DUONG</td></tr>
+            </table>
+        </div>
+
+        <div class="grade-section">
+            <h2>HÌNH HỌC LỚP 6 (Khái niệm cơ bản)</h2>
+            <table>
+                <tr id="L6-1" class="highlight-row"><td>Điểm, Đường thẳng, Tia</td><td>Khái niệm trung điểm đoạn thẳng, ba điểm thẳng hàng.</td><td>#L6_COBAN</td></tr>
+                <tr id="L6-2" class="highlight-row"><td>Góc & Số đo góc</td><td>Góc nhọn, tù, bẹt, vuông. Hai góc kề bù, đối đỉnh.</td><td>#L6_GOC</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="practice" class="content">
+        <div id="quiz-container"></div>
+        <button class="btn-refresh" onclick="renderQuiz()">Lấy 5 câu hỏi mới</button>
+    </div>
+</div>
+
+<script>
+    // Database câu hỏi kèm link lý thuyết (1 hoặc 2 link)
+    const questions = [
+        {
+            q: "Cho đường tròn (O) đường kính AB, C là một điểm trên đường tròn. Tính góc ACB.",
+            links: [{name: "Góc lớp 9", id: "L9-1"}, {name: "Góc lớp 6", id: "L6-2"}],
+            keys: ["90", "nửa đường tròn", "nội tiếp"],
+            sol: "Vì C nằm trên đường tròn đường kính AB nên góc ACB là góc nội tiếp chắn nửa đường tròn. Suy ra góc ACB = 90 độ."
+        },
+        {
+            q: "Cho ΔABC có AB=AC. Gọi M là trung điểm BC. Chứng minh AM ⊥ BC.",
+            links: [{name: "Tam giác lớp 7", id: "L7-1"}, {name: "Đường trung trực", id: "L7-2"}],
+            keys: ["cân", "trung điểm", "bằng nhau", "vuông góc"],
+            sol: "Xét ΔABM và ΔACM có: AB=AC, AM chung, MB=MC. Suy ra 2 tam giác bằng nhau (c-c-c). Suy ra góc AMB = góc AMC = 180/2 = 90 độ."
+        },
+        {
+            q: "Cho DE // BC trong tam giác ABC (D thuộc AB, E thuộc AC). Biết AD=2, DB=4, AE=3. Tính EC.",
+            links: [{name: "Thales lớp 8", id: "L8-1"}],
+            keys: ["thales", "tỉ lệ", "6"],
+            sol: "Áp dụng định lý Thales: AD/DB = AE/EC => 2/4 = 3/EC => EC = (4*3)/2 = 6."
+        },
+        {
+            q: "Chứng minh tứ giác có hai góc đối diện bằng 90 độ là tứ giác nội tiếp.",
+            links: [{name: "Tứ giác lớp 9", id: "L9-2"}, {name: "Góc lớp 6", id: "L6-2"}],
+            keys: ["tổng", "180", "đối"],
+            sol: "Tổng hai góc đối = 90 + 90 = 180 độ. Theo dấu hiệu nhận biết, tứ giác có tổng hai góc đối bằng 180 độ thì nội tiếp."
+        },
+        {
+            q: "Cho hai đường thẳng cắt nhau tạo thành một góc 40 độ. Tính 3 góc còn lại.",
+            links: [{name: "Góc lớp 6", id: "L6-2"}],
+            keys: ["đối đỉnh", "kề bù", "140"],
+            sol: "Góc đối đỉnh bằng 40. Hai góc kề bù còn lại lấy 180 - 40 = 140 độ."
+        }
+    ];
+
+    // Sửa lỗi Click Tab
+    function switchTab(targetId) {
+        // Xóa class active ở mọi nơi
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        
+        // Kích hoạt tab và nút tương ứng
+        document.getElementById(targetId).classList.add('active');
+        document.getElementById('tab-link-' + targetId).classList.add('active');
+
+        if(targetId === 'practice' && document.getElementById('quiz-container').innerHTML === "") {
+            renderQuiz();
+        }
+    }
+
+    // Link tới lý thuyết và highlight
+    function jumpToTheory(id) {
+        switchTab('theory');
+        const el = document.getElementById(id);
+        if(el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.background = "#fef08a";
+            setTimeout(() => { el.style.background = ""; }, 2500);
+        }
+    }
+
+    // Hiển thị luyện tập
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = "";
+        const pool = [...questions].sort(() => 0.5 - Math.random()).slice(0, 5);
+        
+        pool.forEach((item, idx) => {
+            let linkHtml = item.links.map(l => `<button class="theory-link-btn" onclick="jumpToTheory('${l.id}')">${l.name}</button>`).join("");
+            
+            container.innerHTML += `
+                <div class="quiz-item">
+                    <div style="margin-bottom:10px;">${linkHtml}</div>
+                    <b>Bài tập ${idx+1}:</b> ${item.q}
+                    <textarea id="input-${idx}" placeholder="Viết các bước chứng minh..."></textarea>
+                    <button class="btn-check" onclick="grade(${idx}, ${questions.indexOf(item)})">Chấm điểm & Hiện đáp án</button>
+                    <div id="res-${idx}" style="margin-top:10px; font-weight:bold;"></div>
+                    <div id="sol-${idx}" class="ans-box"><b>Đáp án tham khảo:</b><br>${item.sol}</div>
+                </div>
+            `;
+        });
+    }
+
+    // Chấm điểm
+    function grade(uiIdx, dataIdx) {
+        const val = document.getElementById(`input-${uiIdx}`).value.toLowerCase();
+        const item = questions[dataIdx];
+        let match = 0;
+        item.keys.forEach(k => { if(val.includes(k.toLowerCase())) match++; });
+        
+        const score = Math.round((match / item.keys.length) * 100);
+        const res = document.getElementById(`res-${uiIdx}`);
+        res.innerHTML = `Kết quả: ${score}% hoàn thành logic.`;
+        res.style.color = score > 50 ? "green" : "red";
+        document.getElementById(`sol-${uiIdx}`).style.display = "block";
+    }
+
+    // Khởi tạo
+    window.onload = () => {
+        // Đảm bảo tab đầu tiên luôn mở
+        switchTab('theory');
+    };
+</script>
+
+</body>
+</html>
